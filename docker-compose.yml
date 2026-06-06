@@ -4,10 +4,10 @@ services:
     container_name: postgrado_mysql
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: postgrado
-      MYSQL_USER: postgrado
-      MYSQL_PASSWORD: secret
-      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-postgrado}
+      MYSQL_USER: ${MYSQL_USER:-postgrado}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret}
     volumes:
       - mysql_data:/var/lib/mysql
       - ./BD_historico_postgrado.sql:/docker-entrypoint-initdb.d/BD_historico_postgrado.sql
