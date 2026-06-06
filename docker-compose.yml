@@ -1,0 +1,53 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: postgrado_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: postgrado
+      MYSQL_USER: postgrado
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./BD_historico_postgrado.sql:/docker-entrypoint-initdb.d/BD_historico_postgrado.sql
+    networks:
+      - postgrado-net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: postgrado_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    environment:
+      PMA_HOST: mysql
+      UPLOAD_LIMIT: 64M
+    depends_on:
+      - mysql
+    networks:
+      - postgrado-net
+
+  laravel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: postgrado_laravel
+    restart: unless-stopped
+    ports:
+      - "8084:80"
+    volumes:
+      - ./src:/var/www
+    depends_on:
+      - mysql
+    networks:
+      - postgrado-net
+
+volumes:
+  mysql_data:
+
+networks:
+  postgrado-net:
+    driver: bridge
