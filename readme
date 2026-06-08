@@ -1,0 +1,16 @@
+Aplicación completada y funcionando. Resumen:
+Servicios
+Servicio	URL	Puerto
+Laravel (Filament)	http://localhost:8084/admin (http://localhost:8084/admin)	8084
+phpMyAdmin	http://localhost:8083 (http://localhost:8083)	8083
+Login
+- Email: admin@postgrado.local
+- Password: admin123
+Lo implementado
+- 14 tablas migradas y seedeadas con datos originales (66 países, 24 estados, 951 ciudades, 286 municipios, 509 universidades, etc.)
+- 14 CRUDs Filament agrupados en Catálogos, Académico y Estudiantes
+- Importación CSV en /admin/csv-import-page
+- Dashboard con estadísticas de estudiantes, promociones, sedes y universidades
+- Control de usuarios con Filament Shield (roles super_admin, panel_user)
+- phpMyAdmin para administración directa de la BD
+Para arrancar: docker-compose up -d desde la carpeta del proyecto.
